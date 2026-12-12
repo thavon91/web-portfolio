@@ -241,6 +241,7 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;op
 
 .menu .home-kicker {
   font-family: 'Inter', sans-serif !important;
+  line-height: 1.1 !important;
   font-size: clamp(.9rem, 1.2vw, 1.15rem) !important;
   font-weight: 800 !important;
   letter-spacing: .22em !important;
@@ -281,6 +282,10 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;op
   font-weight: 700 !important;
   color: var(--accent) !important;
   -webkit-text-fill-color: var(--accent) !important;
+}
+
+.menu .MuiTypography-root.home-subtitle.home-detail {
+  line-height: 1.1 !important;
 }
 
 .menu .home-intro-panel {
