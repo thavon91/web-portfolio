@@ -74,7 +74,7 @@ export default function GDDPage() {
     try {
       // Show loading message
       const loadingMsg = document.createElement('div');
-      loadingMsg.textContent = 'Generating PDF... Please wait.';
+      loadingMsg.textContent = 'Preparing PDF... Please wait.';
       loadingMsg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(2,9,20,0.95);color:#ff1531;padding:30px 50px;border-radius:12px;z-index:9999;font-size:20px;font-weight:bold;box-shadow:0 8px 32px rgba(2,9,20,0.8);border:2px solid rgba(255,21,49,0.3);';
       document.body.appendChild(loadingMsg);
 
@@ -89,7 +89,7 @@ export default function GDDPage() {
 
       for (let i = 0; i < pages.length; i++) {
         const page = pages[i];
-        loadingMsg.textContent = `Generating PDF... Page ${i + 1} of ${pages.length}`;
+        loadingMsg.textContent = `Preparing PDF... Page ${i + 1} of ${pages.length}`;
 
         const canvas = await html2canvas(page, {
           scale: scale,
@@ -133,7 +133,7 @@ export default function GDDPage() {
       document.body.removeChild(loadingMsg);
 
       pdf.save('The_Forsaken_GDD.pdf');
-      alert('PDF generated successfully!');
+      alert('PDF exported successfully!');
     } catch (error) {
       console.error('Error generating PDF:', error);
       alert('Failed to generate PDF. Please try again or use your browser\'s Print to PDF feature.');

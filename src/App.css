@@ -208,6 +208,17 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;op
   margin-right: auto !important;
 }
 
+.vfx-screen {
+  max-width: 1340px;
+  min-height: calc(100vh - 150px);
+  margin: 0 auto;
+  padding: 12px 0 0;
+}
+
+.vfx-screen .eyebrow > span {
+  white-space: nowrap;
+}
+
 .menu .about-screen .eyebrow > span {
   flex-shrink: 0;
   white-space: nowrap;
@@ -270,16 +281,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;op
 
 .menu .home-subtitle b {
   color: var(--accent-2) !important;
-}
-
-.menu .home-bio .home-bio-game-player {
-  color: var(--accent-2) !important;
-  -webkit-text-fill-color: var(--accent-2) !important;
-}
-
-.menu .home-bio .home-bio-game-maker {
-  color: var(--accent) !important;
-  -webkit-text-fill-color: var(--accent) !important;
 }
 
 .menu .home-intro-panel {
@@ -389,8 +390,8 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;op
   -webkit-text-fill-color: #ff1531 !important;
 }
 
-.menu .solo-project-page a.MuiButton-root.roadmap-link:not(.resume-cta):not(.brand),
-.menu .solo-project-page a.MuiButton-root.roadmap-link:not(.resume-cta):not(.brand):hover {
+.menu .solo-project-page a.MuiButton-root:is(.roadmap-link, .game-folder-link):not(.resume-cta):not(.brand),
+.menu .solo-project-page a.MuiButton-root:is(.roadmap-link, .game-folder-link):not(.resume-cta):not(.brand):hover {
   color: #f3f7ff !important;
   -webkit-text-fill-color: #f3f7ff !important;
 }
@@ -468,7 +469,11 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;op
 }
 
 .menu .home-projects-kicker {
+  display: inline-block;
   margin: 0 0 8px;
+  padding: 4px 16px 4px 8px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
   color: #f3f7ff !important;
   font-size: .78rem;
   font-weight: 700;
@@ -504,7 +509,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;op
 .menu .home-projects-in-profile .home-projects-intro {
   max-width: 100%;
   margin: 8px 0 14px;
-  color: #2187ff !important;
   font-family: 'Inter', sans-serif !important;
   font-size: .78rem !important;
   font-weight: 400 !important;
@@ -755,3 +759,9 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;op
   .menu .home-project-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .menu .home-project-filters button { width: 100%; min-width: 0; min-height: 40px; padding: 8px 4px; font-size: clamp(10px, 3vw, 14px); white-space: nowrap; }
 }
+
+.vfx-lab-frame { display: block; width: 100%; height: calc(100dvh - 166px); min-height: 480px; margin-top: 0; border: 1px solid #174c78; background: #080a15; }
+
+
+.vfx-screen > header { padding: 16px 0; }
+.vfx-screen .vfx-lab-frame { height: calc(100dvh - 230px); }

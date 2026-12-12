@@ -14,7 +14,9 @@ const projectRoot = dirname(fileURLToPath(import.meta.url))
 function serveUroDirectory(server) {
   server.middlewares.use((req, res, next) => {
     const url = new URL(req.url, 'http://localhost')
-    const directory = `${server.config.base}uro_game/`
+    const app = ['uro_game', 'vfx-lab'].find((name) => url.pathname === `${server.config.base}${name}` || url.pathname === `${server.config.base}${name}/`)
+    if (!app) return next()
+    const directory = `${server.config.base}${app}/`
     if (url.pathname === directory.slice(0, -1)) {
       res.writeHead(302, { Location: `${directory}${url.search}` })
       res.end()
@@ -41,6 +43,9 @@ export default defineConfig(({ mode }) => {
   }],
   // Use '/' for root hosting, '/web-portfolio/' for GitHub Pages.
   base: process.env.VITE_BASE_PATH || '/',
+  server: {
+    open: `${process.env.VITE_BASE_PATH || '/'}#home`,
+  },
   build: {
     rollupOptions: {
       input: {

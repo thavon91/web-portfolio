@@ -1,10 +1,10 @@
 import resumePdf from '../assets/pdf/Thavon_Resume.pdf';
 
 const focuses = [
-  { icon: 'gamepad', title: 'GAME DESIGN', text: 'Game mechanics,\nlevel design, systems', tone: 'red' },
+  { icon: 'gamepad', title: 'GAME DESIGN', text: 'Game mechanics,\nLevel design, Systems', tone: 'red' },
   { icon: 'programming', title: 'PROGRAMMING', text: 'Unreal Engine, C++,\nBlueprints, JavaScript', tone: 'blue' },
   { icon: 'palette', title: '3D ART', text: '3D, Texturing,\nAnimation', tone: 'red' },
-  { icon: 'team', title: 'GAME PRODUCTION', text: 'Project management,\nteamwork, business', tone: 'blue' },
+  { icon: 'team', title: 'GAME PRODUCTION', text: 'Project management,\nProduction, Business', tone: 'blue' },
 ];
 const hobbies = [
   { icon: 'movie', title: 'Watch Movies & Documentaries', text: 'Inspired by great stories and creative ideas', tone: 'red' },

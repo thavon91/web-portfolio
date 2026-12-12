@@ -141,8 +141,13 @@ export default function SoloProjectPage() {
           PC game development: multiplayer shooter in the powerful Unreal Engine 5 using C++. This project is my aspiring shooting game, which I am passionate about creating and joining game sessions using C++ programming and connecting many players across the internet. I am eager to bring my game ideas to life and dive into the gaming studio.
         </Typography>
         <Box className="reveal-on-scroll" component="img" src={demo1} alt="TPS Multiplayer Game" width="100%" sx={{ aspectRatio: '16 / 9', borderRadius: '8px', objectFit: 'cover' }} />
-        <Button className="reveal-on-scroll" disabled sx={{ mt: 2, px: 2.5, py: 1.25, background: 'linear-gradient(135deg, #ff1531, #bc0019)', color: 'white', fontWeight: 'bold', borderRadius: '8px', textTransform: 'none', boxShadow: '0 6px 16px rgba(255, 21, 49, .25)', '&:hover': { background: 'linear-gradient(135deg, #ff1531, #bc0019)', transform: 'translateY(-2px)' } }}>
-          📂 Coming soon
+        <Button className="reveal-on-scroll game-folder-link" href="https://drive.google.com/drive/folders/1R3TO9zJEGjFrBuWc9ORpEPgL7r3Bs4mw" target="_blank" rel="noopener noreferrer" sx={{ mt: 2, px: 2.5, py: 1.25, background: 'linear-gradient(135deg, #ff1531, #bc0019)', color: 'white', fontWeight: 'bold', borderRadius: '8px', textTransform: 'none', boxShadow: '0 6px 16px rgba(255, 21, 49, .25)', '&:hover': { background: 'linear-gradient(135deg, #ff1531, #bc0019)', transform: 'translateY(-2px)' } }}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" style={{ marginInlineEnd: 8, flexShrink: 0 }}>
+            <path fill="#00ac47" d="M1 17 8.5 4h7L8 17l-3.5 6z" />
+            <path fill="#ffba00" d="M8.5 4h7L23 17h-7z" />
+            <path fill="#4285f4" d="M8 17h15l-3.5 6h-15z" />
+          </svg>
+          Download
         </Button>
       </Box>
 
@@ -158,7 +163,7 @@ export default function SoloProjectPage() {
           <Box className="reveal-on-scroll" component="ul" sx={{ m: 0, pl: '1.5rem', lineHeight: 1.7, listStyle: 'disc', opacity: 0.95, fontSize: { xs: '14px', sm: '16px', md: '18px' } }}>
             <li><Box component="span" sx={{ color: 'var(--accent)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.02em' }}>Engine:</Box> Unreal Engine 5</li>
             <li><Box component="span" sx={{ color: 'var(--accent)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.02em' }}>Language:</Box> C++ and Blueprints</li>
-            <li><Box component="span" sx={{ color: 'var(--accent)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.02em' }}>Duration:</Box> Building in progress, estimated time 5 months</li>
+            <li><Box component="span" sx={{ color: 'var(--accent)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.02em' }}>Duration:</Box> About 7 months</li>
             <li><Box component="span" sx={{ color: 'var(--accent)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '.02em' }}>Team Size:</Box> Solo project</li>
           </Box>
         </Box>
@@ -168,17 +173,23 @@ export default function SoloProjectPage() {
         <Typography className="reveal-on-scroll" variant="h4" sx={{ textAlign: 'center', color: 'var(--accent)', fontWeight: 1000, mb: 1, fontSize: { xs: '22px', sm: '26px', md: '32px' } }}>
           Project Timeline
         </Typography>
-        <Typography className="reveal-on-scroll" variant="body1" sx={{ textAlign: 'center', fontStyle: 'italic', color: 'var(--muted)', mb: 3, fontSize: { xs: '13px', sm: '15px', md: '16px' } }}>
-          Click <Button
-            className="roadmap-link"
-            href="https://github.com/users/thavon91/projects/1/views/1"
-            target="_blank"
-            rel="noopener noreferrer"
-            sx={{ px: 1, py: 0.1, background: 'linear-gradient(135deg, #ff1531, #bc0019)', color: 'white', fontWeight: 'bold', borderRadius: '6px', textTransform: 'none', fontSize: 'inherit', fontStyle: 'normal', minWidth: 'auto', boxShadow: '0 4px 12px rgba(255, 21, 49, .2)', '&:hover': { background: 'linear-gradient(135deg, #ff1531, #bc0019)' } }}
-          >
-            roadmap
-          </Button> to see a better timeline on Github!
-        </Typography>
+        <Box className="reveal-on-scroll" sx={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 1, mb: 3 }}>
+          {[
+            ['Roadmap 1', 'https://github.com/users/thavon91/projects/1/views/1'],
+            ['Roadmap 2', 'https://github.com/users/thavon91/projects/36'],
+          ].map(([label, url]) => (
+            <Button
+              key={url}
+              className="roadmap-link"
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{ px: 1, py: 0.1, background: 'linear-gradient(135deg, #ff1531, #bc0019)', color: 'white', fontWeight: 'bold', borderRadius: '6px', textTransform: 'none', fontSize: 'inherit', fontStyle: 'normal', minWidth: 'auto', boxShadow: '0 4px 12px rgba(255, 21, 49, .2)', '&:hover': { background: 'linear-gradient(135deg, #ff1531, #bc0019)' } }}
+            >
+              {label}
+            </Button>
+          ))}
+        </Box>
         <ImageList sx={{ width: '100%', maxWidth: 1000, height: 500, m: '0 auto', overflow: 'hidden' }} variant="quilted" cols={4} rowHeight={121}>
           {timelineData.map((item, i) => (
             <ImageListItem

@@ -72,3 +72,4 @@ __pycache__/
 /src/uro_game/src/assets/skeleton-bomber-assets/skeletonStandingIdle.fbx
 /src/uro_game/src/assets/source-model/bomber_map_source.glb
 /src/uro_game/src/assets/source-model/map_collision.glb
+public/vfx-lab/

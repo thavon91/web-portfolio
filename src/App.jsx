@@ -6,6 +6,7 @@ import SocialIcons from "./components/SocialIcons";
 import HomePage from "./pages/HomePage";
 import SoloProjectPage from "./pages/SoloProjectPage";
 import GDDPage from "./pages/GDDPage";
+import VFXPage from "./pages/VFXPage";
 import AboutPage from "./pages/AboutPage";
 
 export default function App() {
@@ -75,7 +76,7 @@ export default function App() {
           </button>
           <nav id="portfolio-navigation" aria-label="Main navigation"
             className={`topbar-center${menuOpen ? ' is-open' : ''}`}>
-            {[['home', 'Home'], ['SoloProject', 'Solo Project'], ['GDD', 'GDD'], ['About', 'About']].map(([page, label]) => (
+            {[['home', 'Home'], ['SoloProject', 'Solo Project'], ['GDD', 'GDD'], ['VFX', 'VFX'], ['About', 'About']].map(([page, label]) => (
               <a key={page} href={`#${page}`} className={`nav-button ${activePage === page ? 'active' : ''}`}
                 aria-current={activePage === page ? 'page' : undefined}
                 onClick={() => { setActivePage(page); setMenuOpen(false); }}>
@@ -90,6 +91,8 @@ export default function App() {
         {activePage === "SoloProject" && <SoloProjectPage />}
 
         {activePage === "GDD" && <GDDPage />}
+
+        {activePage === "VFX" && <VFXPage />}
 
         {activePage === "About" && <AboutPage />}
 
