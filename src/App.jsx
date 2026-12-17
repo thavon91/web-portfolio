@@ -81,7 +81,7 @@ export default function App() {
   }
 
   function requestPlayback(player) {
-    if (document.hidden) {
+    if (document.hidden || !document.hasFocus()) {
       resumeMusicOnReturn.current = true;
       return;
     }
@@ -146,18 +146,24 @@ export default function App() {
   useEffect(() => {
     const player = musicPlayer.current;
     if (!player || songs.length === 0) return;
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        if (!player.paused) {
-          resumeMusicOnReturn.current = true;
-          player.pause();
-        }
+    const pauseWhenAway = () => {
+      if (!player.paused) {
+        resumeMusicOnReturn.current = true;
+        player.pause();
+      }
+    };
+    const handlePageActivity = () => {
+      if (document.hidden || !document.hasFocus()) {
+        pauseWhenAway();
       } else if (resumeMusicOnReturn.current) {
         resumeMusicOnReturn.current = false;
         requestPlayback(player);
       }
     };
-    document.addEventListener('visibilitychange', handleVisibilityChange);
+    document.addEventListener('visibilitychange', handlePageActivity);
+    window.addEventListener('blur', pauseWhenAway);
+    window.addEventListener('focus', handlePageActivity);
+    player.addEventListener('playing', handlePageActivity);
     player.src = songs[currentSong.current].src;
     requestPlayback(player);
     const removeStartupListeners = () => {
@@ -175,7 +181,10 @@ export default function App() {
     window.addEventListener('keydown', resumePlayback);
     return () => {
       removeStartupListeners();
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      document.removeEventListener('visibilitychange', handlePageActivity);
+      window.removeEventListener('blur', pauseWhenAway);
+      window.removeEventListener('focus', handlePageActivity);
+      player.removeEventListener('playing', handlePageActivity);
     };
   }, []);
 
