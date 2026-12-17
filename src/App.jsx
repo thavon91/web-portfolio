@@ -37,6 +37,7 @@ export default function App() {
   const musicPlayer = useRef(null);
   const currentSong = useRef(currentSongIndex);
   const resumeMusicAfterVideo = useRef(false);
+  const resumeMusicOnReturn = useRef(false);
   const playerDrag = useRef(null);
 
   function startPlayerDrag(event) {
@@ -80,25 +81,16 @@ export default function App() {
   }
 
   function requestPlayback(player) {
+    if (document.hidden) {
+      resumeMusicOnReturn.current = true;
+      return;
+    }
     player.volume = MUSIC_VOLUME;
-    const handlePlaybackError = (error) => {
-      setIsPlaying(false);
-      if (error.name !== 'NotAllowedError') console.error('Audio playback failed:', error);
-    };
-
-    void player.play()
-      .then(() => setIsPlaying(true))
-      .catch((error) => {
-        if (error.name !== 'NotAllowedError' || player.muted) {
-          handlePlaybackError(error);
-          return;
-        }
-        player.muted = true;
-        setIsMuted(true);
-        void player.play()
-          .then(() => setIsPlaying(true))
-          .catch(handlePlaybackError);
-      });
+    return player.play().catch((error) => {
+      if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+        console.error('Audio playback failed:', error);
+      }
+    });
   }
 
   function playSong(index) {
@@ -154,27 +146,36 @@ export default function App() {
   useEffect(() => {
     const player = musicPlayer.current;
     if (!player || songs.length === 0) return;
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (!player.paused) {
+          resumeMusicOnReturn.current = true;
+          player.pause();
+        }
+      } else if (resumeMusicOnReturn.current) {
+        resumeMusicOnReturn.current = false;
+        requestPlayback(player);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     player.src = songs[currentSong.current].src;
     requestPlayback(player);
-    const resumePlayback = (event) => {
-      if (
-        event.target === player ||
-        (event.target instanceof Element &&
-          event.target.closest('[data-song-play], [data-video-play]'))
-      ) return;
-      if (player.muted) {
-        player.muted = false;
-        setIsMuted(false);
-      }
-      if (player.paused) requestPlayback(player);
-      window.removeEventListener('pointerdown', resumePlayback);
+    const removeStartupListeners = () => {
+      window.removeEventListener('click', resumePlayback);
       window.removeEventListener('keydown', resumePlayback);
+      player.removeEventListener('playing', removeStartupListeners);
     };
-    window.addEventListener('pointerdown', resumePlayback, { once: true });
-    window.addEventListener('keydown', resumePlayback, { once: true });
+    const resumePlayback = (event) => {
+      if (event.target instanceof Element &&
+          event.target.closest('.player-control, [data-song-play], [data-video-play]')) return;
+      if (player.paused) requestPlayback(player);
+    };
+    player.addEventListener('playing', removeStartupListeners);
+    window.addEventListener('click', resumePlayback);
+    window.addEventListener('keydown', resumePlayback);
     return () => {
-      window.removeEventListener('pointerdown', resumePlayback);
-      window.removeEventListener('keydown', resumePlayback);
+      removeStartupListeners();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, []);
 
