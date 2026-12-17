@@ -50,7 +50,8 @@ export default defineConfig(({ mode }) => {
     rollupOptions: {
       input: {
         portfolio: resolve(projectRoot, 'index.html'),
-        game2000: resolve(projectRoot, 'src', '2000_game', 'index.html'),
+        game2000: resolve(projectRoot, '2000_game', 'index.html'),
+        legacyGame2000: resolve(projectRoot, 'src', '2000_game', 'index.html'),
       },
     },
   },

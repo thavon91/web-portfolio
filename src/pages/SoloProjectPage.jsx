@@ -15,7 +15,6 @@ import timel4 from '../assets/gallery/timeline/timel4.png';
 import timel5 from '../assets/gallery/timeline/timel5.png';
 import timel6 from '../assets/gallery/timeline/timel6.png';
 import timel7 from '../assets/gallery/timeline/timel7.png';
-import demo1 from '../assets/gallery/demo/demo1.png';
 
 const itemData = [
   { img: pic1, rows: 2, cols: 2 }, { img: pic2 }, { img: pic3 }, { img: pic4, cols: 2 },
@@ -105,11 +104,12 @@ const GallerySection = ({ title, onClick, subtitle, items }) => (
   </Box>
 );
 
-export default function SoloProjectPage() {
+export default function SoloProjectPage({ onVideoPlay }) {
   const [openModal, setOpenModal] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [currentGallery, setCurrentGallery] = useState(itemData);
+  const [videoStarted, setVideoStarted] = useState(false);
 
   const handleImageClick = (img, gallery) => {
     const index = gallery.findIndex(item => item.img === img);
@@ -140,8 +140,109 @@ export default function SoloProjectPage() {
         <Typography className="reveal-on-scroll" sx={{ textAlign: 'center', textIndent: { xs: '0', md: '50px' }, lineHeight: 1.5, mb: 3, fontSize: { xs: '14px', sm: '16px', md: '18px' } }}>
           PC game development: multiplayer shooter in the powerful Unreal Engine 5 using C++. This project is my aspiring shooting game, which I am passionate about creating and joining game sessions using C++ programming and connecting many players across the internet. I am eager to bring my game ideas to life and dive into the gaming studio.
         </Typography>
-        <Box className="reveal-on-scroll" component="img" src={demo1} alt="TPS Multiplayer Game" width="100%" sx={{ aspectRatio: '16 / 9', borderRadius: '8px', objectFit: 'cover' }} />
-        <Button className="reveal-on-scroll game-folder-link" href="https://drive.google.com/drive/folders/1R3TO9zJEGjFrBuWc9ORpEPgL7r3Bs4mw" target="_blank" rel="noopener noreferrer" sx={{ mt: 2, px: 2.5, py: 1.25, background: 'linear-gradient(135deg, #ff1531, #bc0019)', color: 'white', fontWeight: 'bold', borderRadius: '8px', textTransform: 'none', boxShadow: '0 6px 16px rgba(255, 21, 49, .25)', '&:hover': { background: 'linear-gradient(135deg, #ff1531, #bc0019)', transform: 'translateY(-2px)' } }}>
+        <Box
+          sx={{
+            position: 'relative',
+            width: '100%',
+            aspectRatio: '16 / 9',
+            overflow: 'hidden',
+            borderRadius: '8px',
+            bgcolor: '#000',
+            flexShrink: 0,
+          }}
+        >
+          {videoStarted ? (
+            <Box
+              component="iframe"
+              src={`https://www.youtube.com/embed/D9VY5QiHim8?autoplay=1&loop=1&playlist=D9VY5QiHim8&playsinline=1&controls=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`}
+              title="TPS Multiplayer Game video"
+              allow="autoplay; encrypted-media; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              sx={{ position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%', border: 0 }}
+            />
+          ) : (
+            <Box
+              component="button"
+              type="button"
+              data-video-play
+              onClick={() => {
+                onVideoPlay?.();
+                setVideoStarted(true);
+              }}
+              aria-label="Play TPS Multiplayer Game video"
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                display: 'block',
+                width: '100%',
+                height: '100%',
+                p: 0,
+                overflow: 'hidden',
+                border: 0,
+                bgcolor: '#000',
+                cursor: 'pointer',
+                '&:hover .project-video-play': { transform: 'scale(1.08)' },
+              }}
+            >
+            <Box
+              component="img"
+              src="https://img.youtube.com/vi/D9VY5QiHim8/maxresdefault.jpg"
+              alt=""
+              sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+            />
+            <Box
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                background: 'linear-gradient(180deg, rgba(0,0,0,.62), transparent 34%, transparent 65%, rgba(0,0,0,.28))',
+              }}
+            />
+            <Box sx={{ position: 'absolute', top: 16, left: 18, color: '#fff', textAlign: 'left', textShadow: '0 1px 4px #000' }}>
+              <Typography sx={{ fontWeight: 700, fontSize: { xs: '14px', sm: '18px' }, lineHeight: 1.2 }}>
+                TPS Multiplayer Game
+              </Typography>
+              <Typography sx={{ fontSize: { xs: '12px', sm: '14px' } }}>Up to you</Typography>
+            </Box>
+            <Box
+              aria-hidden="true"
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                display: 'grid',
+                placeItems: 'center',
+                pointerEvents: 'none',
+              }}
+            >
+              <Box
+                className="project-video-play"
+                component="span"
+                sx={{
+                  display: 'grid',
+                  width: { xs: 64, sm: 80 },
+                  height: { xs: 44, sm: 56 },
+                  placeItems: 'center',
+                  borderRadius: '12px',
+                  bgcolor: '#f03',
+                  transform: 'scale(1)',
+                  transition: 'transform .15s ease',
+                  '& svg': {
+                    width: { xs: 24, sm: 30 },
+                    height: { xs: 24, sm: 30 },
+                    fill: '#fff',
+                    transform: 'translateX(1px)',
+                  },
+                }}
+              >
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </Box>
+            </Box>
+            </Box>
+          )}
+        </Box>
+        <Button className="reveal-on-scroll game-folder-link" href="https://drive.google.com/drive/folders/1R3TO9zJEGjFrBuWc9ORpEPgL7r3Bs4mw" target="_blank" rel="noopener noreferrer" sx={{ mt: 2, px: 2.5, py: 0.5, minHeight: 36, background: 'linear-gradient(135deg, #ff1531, #bc0019)', color: 'white', fontWeight: 'bold', borderRadius: '8px', textTransform: 'none', boxShadow: '0 6px 16px rgba(255, 21, 49, .25)', '&:hover': { background: 'linear-gradient(135deg, #ff1531, #bc0019)', transform: 'translateY(-2px)' } }}>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" style={{ marginInlineEnd: 8, flexShrink: 0 }}>
             <path fill="#00ac47" d="M1 17 8.5 4h7L8 17l-3.5 6z" />
             <path fill="#ffba00" d="M8.5 4h7L23 17h-7z" />

@@ -18,7 +18,7 @@ const projects = [
     description: 'A 3D game: drop pieces, clear lines, and survive faster.',
     image: game2000Preview,
     demo: true,
-    homeUrl: `${import.meta.env.BASE_URL}src/2000_game/`,
+    homeUrl: `${import.meta.env.BASE_URL}2000_game/`,
   },
   {
     title: 'URO',

@@ -27,7 +27,7 @@ screen.innerHTML = `
       <a class="home-portfolio">Back to portfolio</a>
     </div>
   </div></section></main>`;
-screen.querySelector('.home-portfolio').href = new URL('../../#home', window.location.href).href;
+screen.querySelector('.home-portfolio').href = `${import.meta.env.BASE_URL}#home`;
 document.body.append(screen);
 const form = screen.querySelector('form');
 const submit = form.querySelector('.home-start');
