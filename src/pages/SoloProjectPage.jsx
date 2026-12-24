@@ -242,7 +242,7 @@ export default function SoloProjectPage({ onVideoPlay }) {
             </Box>
           )}
         </Box>
-        <Button className="reveal-on-scroll game-folder-link" href="https://drive.google.com/drive/folders/1R3TO9zJEGjFrBuWc9ORpEPgL7r3Bs4mw" target="_blank" rel="noopener noreferrer" sx={{ mt: 2, px: 2.5, py: 0.5, minHeight: 36, background: 'linear-gradient(135deg, #ff1531, #bc0019)', color: 'white', fontWeight: 'bold', borderRadius: '8px', textTransform: 'none', boxShadow: '0 6px 16px rgba(255, 21, 49, .25)', '&:hover': { background: 'linear-gradient(135deg, #ff1531, #bc0019)', transform: 'translateY(-2px)' } }}>
+        <Button className="reveal-on-scroll game-folder-link" href="https://drive.google.com/file/d/1to0H30yB0VhjtDtFM6HzPrJuCSdftnEu/view?usp=drive_link" target="_blank" rel="noopener noreferrer" sx={{ mt: 2, px: 2.5, py: 0.5, minHeight: 36, background: 'linear-gradient(135deg, #ff1531, #bc0019)', color: 'white', fontWeight: 'bold', borderRadius: '8px', textTransform: 'none', boxShadow: '0 6px 16px rgba(255, 21, 49, .25)', '&:hover': { background: 'linear-gradient(135deg, #ff1531, #bc0019)', transform: 'translateY(-2px)' } }}>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" style={{ marginInlineEnd: 8, flexShrink: 0 }}>
             <path fill="#00ac47" d="M1 17 8.5 4h7L8 17l-3.5 6z" />
             <path fill="#ffba00" d="M8.5 4h7L23 17h-7z" />
