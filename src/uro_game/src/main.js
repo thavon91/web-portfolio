@@ -1,3 +1,4 @@
+import { createPhoneController } from "./phone_controller.js";
 import { gameAssetUrl } from "./gameAssets.js";
 import * as THREE from "three";
 import { createFootstepSounds, createBombPlacementSound, createBombCountdownSounds, createBombExplosionSound, createPickupRevealSound, createPickupCollectionSound, createDeathSounds, createRespawnSound } from "./assets/sfx/sfx.js";
@@ -98,7 +99,7 @@ const homeScreen = createHomeScreen({ onStart: () => {
   gameTimer.start();
 } });
 const playback = createPauseControls({
-  onPause: () => { gameTimer.stop(); femaleKeys.clear(); },
+  onPause: () => { gameTimer.stop(); femaleKeys.clear(); phoneController.reset(); },
   onPlay: () => {
     femaleKeys.clear();
     if (femaleDebugState.characterLoaded && femaleDebugState.collisionLoaded) gameTimer.start();
@@ -907,15 +908,27 @@ function loadCollision() {
   return collisionLoadPromise;
 }
 
+function canControlPlayer() {
+  return gameStarted && !playback.paused && !gameEnded;
+}
+
+function placePlayerBomb() {
+  if (canControlPlayer() && femaleDebugState.characterLoaded && femaleBomber.root.visible) {
+    playerBombs.placeAt(femaleBomber.root.getWorldPosition(new THREE.Vector3()));
+  }
+}
+
+const phoneController = createPhoneController(canvas, {
+  canControl: canControlPlayer,
+  placeBomb: placePlayerBomb,
+});
+
 window.addEventListener("keydown", (event) => {
   if (event.code !== "Space" || event.ctrlKey || event.metaKey || event.altKey ||
       event.target?.isContentEditable ||
       /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(event.target?.tagName ?? "")) return;
   event.preventDefault();
-  if (gameStarted && !playback.paused && !gameEnded && !event.repeat &&
-      femaleDebugState.characterLoaded && femaleBomber.root.visible) {
-    playerBombs.placeAt(femaleBomber.root.getWorldPosition(new THREE.Vector3()));
-  }
+  if (!event.repeat) placePlayerBomb();
 });
 
 const femaleKeys = new Set();
@@ -1234,8 +1247,8 @@ function animate() {
     skeleton.update(delta, settings);
   }
   femaleBomber.setInput(
-    Number(femaleKeys.has("a")) - Number(femaleKeys.has("d")),
-    Number(femaleKeys.has("w")) - Number(femaleKeys.has("s")),
+    Math.sign(Number(femaleKeys.has("a")) - Number(femaleKeys.has("d")) + phoneController.movement.x),
+    Math.sign(Number(femaleKeys.has("w")) - Number(femaleKeys.has("s")) + phoneController.movement.z),
   );
   const femalePreviousX = femaleBomber.root.position.x;
   const femalePreviousZ = femaleBomber.root.position.z;
@@ -1271,7 +1284,7 @@ function animate() {
   }
 
   // Follow the female's position after her movement is applied.
-  femaleFootsteps.update(femaleTravelDistance, gameStarted && !playback.paused && !gameEnded && femaleBomber.canAct && femaleBomber.root.visible && femaleKeys.size > 0);
+  femaleFootsteps.update(femaleTravelDistance, gameStarted && !playback.paused && !gameEnded && femaleBomber.canAct && femaleBomber.root.visible && (femaleKeys.size > 0 || phoneController.movement.x !== 0 || phoneController.movement.z !== 0));
   skeletonActors.forEach((skeleton, index) => {
     const previous = skeletonPrevious[index];
     const distance = Math.hypot(skeleton.root.position.x - previous.x, skeleton.root.position.z - previous.z);

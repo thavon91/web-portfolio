@@ -16,6 +16,7 @@ body {
 }
 
 #scene {
+  touch-action: none;
   display: block;
   width: 100%;
   height: 100%;
@@ -93,7 +94,7 @@ body {
   #mini-map {
     top: 10px;
     left: 10px;
-    width: min(29vw, 135px);
+    width: min(29vw, 135px, calc(100vw - 178px));
     border-radius: 13px;
   }
 
@@ -104,7 +105,7 @@ body {
   }
 
   #game-timer {
-    top: 1%;
+    top: 64px;
     width: min(32vw, 160px);
   }
 }
@@ -130,6 +131,20 @@ body {
   box-shadow: inset 0 0 0 2px #633b20, inset 0 3px 4px #dd762733, 0 3px 5px #0009;
   cursor: pointer;
 }
+@media (max-width: 700px) {
+  #game-playback-controls {
+    top: 10px;
+    right: 10px;
+    gap: 8px;
+  }
+
+  #game-playback-controls .playback-button {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+  }
+}
+
 .playback-button:hover:not(:disabled) { filter: brightness(1.2); }
 .playback-button:active:not(:disabled) { transform: translateY(2px); }
 .playback-button:focus-visible { outline: 3px solid #fff2cc; outline-offset: 3px; }
@@ -251,9 +266,21 @@ body {
 #start-game:hover:not(:disabled) { filter: brightness(1.15); }
 #start-game:disabled { opacity: 0.8; cursor: wait; }
 #start-game:focus-visible { outline: 3px solid #fff2ce; outline-offset: 5px; }
-#home-status { min-height: 20px; font-size: 12px; color: #c5b9a9; margin: 18px 0 32px; }
-.home-instructions { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; font-size: 14px; }
-.home-instructions kbd { display: inline-block; padding: 7px 10px; margin-right: 6px; border: 1px solid #a86233; border-radius: 6px; background: #2b2923; color: #efaa6b; }
+#home-status { font-size: 12px; color: #c5b9a9; margin: 12px 0 0; }
+#home-status:empty { display: none; }
+.home-control-guide {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: center;
+  align-items: center;
+  gap: 10px clamp(8px, 2vw, 18px);
+  margin: 24px auto 0;
+  text-align: left;
+  font-size: clamp(12px, 2.5vw, 14px);
+}
+.home-instructions { display: contents; }
+.home-instructions span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.home-instructions kbd { display: inline-block; padding: 6px 8px; border: 1px solid #a86233; border-radius: 6px; background: #2b2923; color: #efaa6b; }
 .home-hint { max-width: none; margin: 22px auto 0; color: #bfb4a6; font-size: 13px; line-height: 1.7; }
 @media (min-width: 700px) {
   .home-tagline, .home-hint { white-space: nowrap; }
