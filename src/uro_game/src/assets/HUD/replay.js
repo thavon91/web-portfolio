@@ -1,3 +1,10 @@
+export function uroHomeUrl() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("replay");
+  url.searchParams.delete("result");
+  return url.href;
+}
+
 export function replayGame() {
   const snapshot = { time: document.querySelector(".victory-time")?.textContent ?? "", background: "" };
   window.dispatchEvent(new CustomEvent("uro:capture-replay", { detail: snapshot }));

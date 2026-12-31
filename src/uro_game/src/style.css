@@ -211,6 +211,8 @@ body {
   font: bold 20px system-ui, sans-serif;
   cursor: pointer;
 }
+.result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.victory-card .result-actions button { margin-top: 0; padding-inline: 20px; }
 .victory-card button:hover { filter: brightness(1.15); }
 .victory-card button:disabled { cursor: wait; opacity: 0.8; }
 .victory-card button:focus-visible { outline: 3px solid white; outline-offset: 4px; }

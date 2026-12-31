@@ -1,3 +1,4 @@
+import { uroHomeUrl } from "./replay.js";
 import { createSoundButton } from "./sound_button.js";
 
 export function createPauseControls({ onPause, onPlay, canPlay = () => true }) {
@@ -24,10 +25,7 @@ export function createPauseControls({ onPause, onPlay, canPlay = () => true }) {
     render(); button.blur();
   });
   const exit = document.createElement("a");
-  const homeUrl = new URL(window.location.href);
-  homeUrl.searchParams.delete("replay");
-  homeUrl.searchParams.delete("result");
-  exit.href = homeUrl.href;
+  exit.href = uroHomeUrl();
   exit.className = "playback-button game-exit-button";
   exit.setAttribute("aria-label", "Exit to URO home");
   exit.title = "Exit to URO home";

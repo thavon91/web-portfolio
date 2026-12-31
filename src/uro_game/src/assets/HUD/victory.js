@@ -25,15 +25,26 @@ function showResultScreen({ won, timeLabel, onReplay }) {
   const description = document.createElement("p"); description.textContent = won ? "All skeletons defeated." : "Out of lives. Ready for another round?";
   const time = document.createElement("p"); time.className = "victory-time"; time.textContent = timeLabel;
   const replay = document.createElement("button"); replay.type = "button"; replay.textContent = "Replay";
+  const exit = document.createElement("button");
+  exit.type = "button";
+  exit.textContent = "Exit to Home";
+  exit.addEventListener("click", () => window.location.assign(uroHomeUrl()));
+
   replay.addEventListener("click", () => {
     if (replay.disabled) return;
     replay.disabled = true;
+    exit.disabled = true;
     replay.textContent = "Loading Realm…";
     replay.setAttribute("aria-busy", "true");
     // Paint feedback before navigation starts loading the fresh round.
     requestAnimationFrame(() => setTimeout(onReplay, 180));
   });
-  card.append(title, description, time, replay); overlay.append(card); document.body.append(overlay);
+  const actions = document.createElement("div");
+  actions.className = "result-actions";
+  actions.append(replay, exit);
+  card.append(title, description, time, actions);
+  overlay.append(card);
+  document.body.append(overlay);
   replay.focus();
 }
-import { replayGame } from "./replay.js";
+import { replayGame, uroHomeUrl } from "./replay.js";
