@@ -79,6 +79,7 @@ export function createHomeScreen({ onStart }) {
     document.documentElement.classList.remove("replaying");
     try { sessionStorage.removeItem("uro-replay-result"); } catch { /* Optional cache. */ }
     document.body.classList.remove("home-active");
+    screen.querySelector("#home-sound-button")?.dispose();
     screen.remove();
     button.blur();
     onStart();
@@ -107,6 +108,6 @@ export function createHomeScreen({ onStart }) {
     button.disabled = !value;
     button.textContent = value ? "Start Game" : "Loading Realm…";
     status.textContent = '';
-    if (value && (autoStart)) start();
+    if (value && (autoStart || screen.dataset.startRequested === "true")) start();
   } };
 }

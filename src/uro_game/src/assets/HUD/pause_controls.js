@@ -23,7 +23,19 @@ export function createPauseControls({ onPause, onPlay, canPlay = () => true }) {
     if (paused) onPause(); else onPlay();
     render(); button.blur();
   });
-  toolbar.append(soundButton, button); document.body.append(toolbar); render();
+  const exit = document.createElement("a");
+  const homeUrl = new URL(window.location.href);
+  homeUrl.searchParams.delete("replay");
+  homeUrl.searchParams.delete("result");
+  exit.href = homeUrl.href;
+  exit.className = "playback-button game-exit-button";
+  exit.setAttribute("aria-label", "Exit to URO home");
+  exit.title = "Exit to URO home";
+  exit.innerHTML = '<svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v16h-6M14 12H3m5-5-5 5 5 5"/></svg>';
+
+  toolbar.append(soundButton, button, exit);
+  document.body.append(toolbar);
+  render();
   return { get paused() { return paused; } };
 }
 import { setGameAudioPaused } from "../sfx/sfx.js";

@@ -17,14 +17,28 @@ startButton.before(startRow);
 startRow.append(exitLink, startButton, soundButton);
 installButtonSounds();
 
-if (!document.documentElement.classList.contains('replaying')) startIntroMusic();
-startButton.addEventListener('click', () => soundButton.dispose(), { once: true });
+const homeScreen = document.querySelector('#home-screen');
+const status = document.querySelector('#home-status');
 
-try {
-  await import('./main.js');
-} catch (error) {
-  console.error(error);
-  document.documentElement.classList.remove('replaying');
-  document.querySelector('#home-status').textContent = 'Could not load the game. Refresh the page to try again.';
-  startButton.textContent = 'Game unavailable';
+async function loadGame() {
+  homeScreen.dataset.startRequested = 'true';
+  startButton.disabled = true;
+  startButton.textContent = 'Loading Realm…';
+  status.textContent = 'Preparing the map and characters.';
+
+  try {
+    await import('./main.js');
+  } catch (error) {
+    console.error(error);
+    document.documentElement.classList.remove('replaying');
+    status.textContent = 'Could not load the game. Refresh the page to try again.';
+    startButton.textContent = 'Game unavailable';
+  }
+}
+
+if (document.documentElement.classList.contains('replaying')) {
+  void loadGame();
+} else {
+  startIntroMusic();
+  startButton.addEventListener('click', loadGame, { once: true });
 }

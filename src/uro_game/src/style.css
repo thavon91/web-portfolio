@@ -136,7 +136,7 @@ body {
 .playback-button:disabled { opacity: 0.45; cursor: default; }
 .pause-symbol { width: 19px; height: 23px; border-left: 6px solid #fff4df; border-right: 6px solid #fff4df; }
 .play-symbol { width: 0; height: 0; margin-left: 4px; border-top: 12px solid transparent; border-bottom: 12px solid transparent; border-left: 19px solid #fff4df; }
-.sound-button { color: #fff4df; }
+.sound-button, .game-exit-button { color: #fff4df; }
 .sound-button svg { width: 27px; height: 27px; }
 #home-sound-button { flex: 0 0 48px; width: 48px; height: 48px; }
 
