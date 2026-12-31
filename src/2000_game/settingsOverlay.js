@@ -112,6 +112,7 @@ export function createSettingsOverlay({
     views.forEach((view) => {
       view.hidden = view.dataset.settingsView !== tabName;
     });
+    overlay.querySelector(".settings-content").scrollTop = 0;
   }
 
   function updateOptions() {
