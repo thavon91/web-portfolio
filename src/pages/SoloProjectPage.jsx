@@ -104,7 +104,7 @@ const GallerySection = ({ title, onClick, subtitle, items }) => (
   </Box>
 );
 
-export default function SoloProjectPage({ onVideoPlay }) {
+export default function SoloProjectPage() {
   const [openModal, setOpenModal] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -165,11 +165,7 @@ export default function SoloProjectPage({ onVideoPlay }) {
             <Box
               component="button"
               type="button"
-              data-video-play
-              onClick={() => {
-                onVideoPlay?.();
-                setVideoStarted(true);
-              }}
+              onClick={() => setVideoStarted(true)}
               aria-label="Play TPS Multiplayer Game video"
               sx={{
                 position: 'absolute',
