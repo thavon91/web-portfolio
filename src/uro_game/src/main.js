@@ -1,4 +1,4 @@
-import { privateAssetUrl } from "./privateAssets.js";
+import { gameAssetUrl } from "./gameAssets.js";
 import * as THREE from "three";
 import { createFootstepSounds, createBombPlacementSound, createBombCountdownSounds, createBombExplosionSound, createPickupRevealSound, createPickupCollectionSound, createDeathSounds, createRespawnSound } from "./assets/sfx/sfx.js";
 import { createLevelBackground } from "./assets/source-model/level_background.js";
@@ -28,7 +28,7 @@ import {
   RoomEnvironment,
 } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-const mapSourceUrl = privateAssetUrl("source-model/bomber_map_source.glb");
+const mapSourceUrl = gameAssetUrl("source-model/bomber_map_source.glb");
 
 import {
   createBoardCamera,

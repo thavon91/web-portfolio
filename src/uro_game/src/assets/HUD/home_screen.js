@@ -107,6 +107,6 @@ export function createHomeScreen({ onStart }) {
     button.disabled = !value;
     button.textContent = value ? "Start Game" : "Loading Realm…";
     status.textContent = '';
-    if (value && (autoStart || screen.dataset.startRequested === "true")) start();
+    if (value && (autoStart)) start();
   } };
 }

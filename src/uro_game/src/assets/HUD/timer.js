@@ -1,4 +1,4 @@
-import { privateAssetUrl } from "../../privateAssets.js";
+import { gameAssetUrl } from "../../gameAssets.js";
 
 const ART_WIDTH = 1868;
 const ART_HEIGHT = 842;
@@ -61,4 +61,4 @@ export function createGameTimer(canvas) {
 
   return { render, start, stop };
 }
-const timerArtUrl = privateAssetUrl("HUD/Mossy_Timer_HUD.png");
+const timerArtUrl = gameAssetUrl("HUD/Mossy_Timer_HUD.png");

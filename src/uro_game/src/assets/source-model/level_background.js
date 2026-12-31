@@ -1,9 +1,9 @@
-import { privateAssetUrl } from "../../privateAssets.js";
+import { gameAssetUrl } from "../../gameAssets.js";
 import * as THREE from "three";
 
 export function createLevelBackground() {
   const texture = new THREE.TextureLoader().load(
-    privateAssetUrl("background.jpg.png"),
+    gameAssetUrl("background.jpg.png"),
     () => fitBackground(),
   );
   texture.colorSpace = THREE.SRGBColorSpace;

@@ -1,5 +1,5 @@
 
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -29,13 +29,7 @@ function serveUroDirectory(server) {
   })
 }
 
-export default defineConfig(({ mode }) => {
-  const gameEnv = loadEnv(mode, resolve(projectRoot, 'src/uro_game'), 'VITE_')
-  const rootEnv = loadEnv(mode, projectRoot, 'VITE_')
-  return {
-  define: Object.fromEntries(['VITE_SUPABASE_URL', 'VITE_SUPABASE_PUBLISHABLE_KEY'].map((key) => [
-    `import.meta.env.${key}`, JSON.stringify(process.env[key] || rootEnv[key] || gameEnv[key] || ''),
-  ])),
+export default defineConfig({
   plugins: [react(), preservePdf(resolve(projectRoot, 'src/2000_game/GDD/2000 GDD.pdf'), 'assets/2000 GDD-DYBJECpF.pdf'), {
     name: 'uro-directory-route',
     configureServer: serveUroDirectory,
@@ -55,5 +49,4 @@ export default defineConfig(({ mode }) => {
       },
     },
   },
-  }
 })

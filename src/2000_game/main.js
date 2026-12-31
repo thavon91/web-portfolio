@@ -15,7 +15,7 @@ import {
   setSoundEffectsVolume,
   startGameMusic,
 } from './soundEffects/index.js';
-import { takePrivateLevel } from './privateLevel.js';
+import levelUrl from './level.glb?url';
 
 const app = document.querySelector('#app');
 const PLAY_MUSIC_LEAD_IN_MS = 260;
@@ -95,9 +95,8 @@ const settingsOverlay = createSettingsOverlay({
   },
 });
 
-export const levelReady = new Promise((resolve, reject) => loader.parse(
-  takePrivateLevel(),
-  '',
+export const levelReady = new Promise((resolve, reject) => loader.load(
+  levelUrl,
   (gltf) => {
     const model = gltf.scene;
     levelModel = model;
@@ -139,6 +138,7 @@ export const levelReady = new Promise((resolve, reject) => loader.parse(
     status.remove();
     resolve();
   },
+  undefined,
   (error) => {
     console.error(error);
     status.textContent = 'Failed to load level.glb';

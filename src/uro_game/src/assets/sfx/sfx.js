@@ -1,4 +1,4 @@
-import { privateAssetUrl } from "../../privateAssets.js";
+import { gameAssetUrl } from "../../gameAssets.js";
 import introMusicUrl from '../../public-audio/music-intro.mp3?url';
 import startClickUrl from '../../public-audio/epic_stock_media-ui-button-heavy-button-press-metallic.mp3?url';
 
@@ -13,7 +13,7 @@ export { setGameAudioPaused, setGameAudioMuted, isGameAudioMuted, onGameAudioMut
 function createAudio(url) { return manageAudio(new Audio(url)); }
 
 export function createGameOverSound(onEnded) {
-  const sound = createAudio(privateAssetUrl("sfx/game-over.mp3"));
+  const sound = createAudio(gameAssetUrl("sfx/game-over.mp3"));
   sound.preload = "auto";
   sound.volume = 0.75;
   sound.load();
@@ -25,7 +25,7 @@ export function createGameOverSound(onEnded) {
 }
 
 export function createVictorySound() {
-  const sound = createAudio(privateAssetUrl("sfx/goodresult.mp3"));
+  const sound = createAudio(gameAssetUrl("sfx/goodresult.mp3"));
   sound.preload = "auto";
   sound.volume = 0.4;
   sound.load();
@@ -75,7 +75,7 @@ export function createRespawnSound() {
     else unlock();
   });
   // Decode before a respawn and skip leading silence in the source clip.
-  fetch(privateAssetUrl("sfx/character-game-respawn.mp3")).then((response) => {
+  fetch(gameAssetUrl("sfx/character-game-respawn.mp3")).then((response) => {
     if (!response.ok) throw new Error(`Respawn sound: ${response.status}`);
     return response.arrayBuffer();
   }).then((data) => context.decodeAudioData(data)).then((decoded) => {
@@ -116,14 +116,14 @@ export function createDeathSounds(skeleton = false) {
     return () => { sound.currentTime = 0; sound.play().catch(() => {}); };
   };
   return {
-    onDeath: makeSound(skeleton ? privateAssetUrl("sfx/skeletons-dying.mp3") : privateAssetUrl("sfx/character-die.mp3"), skeleton ? 0.75 : 0.4),
-    onFall: makeSound(skeleton ? privateAssetUrl("sfx/skeletons-bone-snap.mp3") : privateAssetUrl("sfx/character-fall.mp3")),
+    onDeath: makeSound(skeleton ? gameAssetUrl("sfx/skeletons-dying.mp3") : gameAssetUrl("sfx/character-die.mp3"), skeleton ? 0.75 : 0.4),
+    onFall: makeSound(skeleton ? gameAssetUrl("sfx/skeletons-bone-snap.mp3") : gameAssetUrl("sfx/character-fall.mp3")),
   };
 }
 
 export function createPickupCollectionSound(type) {
   const sounds = Array.from({ length: 5 }, () => {
-    const sound = createAudio(type === "fire" ? privateAssetUrl("sfx/achievement-fires.mp3") : privateAssetUrl("sfx/achievement-bombs.mp3"));
+    const sound = createAudio(type === "fire" ? gameAssetUrl("sfx/achievement-fires.mp3") : gameAssetUrl("sfx/achievement-bombs.mp3"));
     sound.preload = "auto";
     sound.volume = 0.35;
     return sound;
@@ -138,7 +138,7 @@ export function createPickupCollectionSound(type) {
 
 export function createPickupRevealSound() {
   const sounds = Array.from({ length: 6 }, () => {
-    const sound = createAudio(privateAssetUrl("sfx/bombs-and-fires-pop-amp-swish.mp3"));
+    const sound = createAudio(gameAssetUrl("sfx/bombs-and-fires-pop-amp-swish.mp3"));
     sound.preload = "auto";
     sound.volume = 0.35;
     return sound;
@@ -153,7 +153,7 @@ export function createPickupRevealSound() {
 
 export function createBombExplosionSound(skeleton = false) {
   const sounds = Array.from({ length: 6 }, () => {
-    const sound = createAudio(skeleton ? privateAssetUrl("sfx/skeletons_bomb-explosion-large.mp3") : privateAssetUrl("sfx/bomb-explosion-close.mp3"));
+    const sound = createAudio(skeleton ? gameAssetUrl("sfx/skeletons_bomb-explosion-large.mp3") : gameAssetUrl("sfx/bomb-explosion-close.mp3"));
     sound.preload = "auto";
     sound.volume = 0.8;
     return sound;
@@ -176,7 +176,7 @@ export function createBombCountdownSounds() {
   document.addEventListener("visibilitychange", () => sounds.forEach(sync));
   return {
     start(skeleton = false) {
-      const sound = createAudio(skeleton ? privateAssetUrl("sfx/skeletons-bomb-timer-beeping.mp3") : privateAssetUrl("sfx/bomb-countdown-beeps.mp3"));
+      const sound = createAudio(skeleton ? gameAssetUrl("sfx/skeletons-bomb-timer-beeping.mp3") : gameAssetUrl("sfx/bomb-countdown-beeps.mp3"));
       sound.volume = skeleton ? 0.2 : 0.4;
       sound.loop = true;
       sounds.add(sound);
@@ -197,7 +197,7 @@ export function createBombCountdownSounds() {
 
 export function createBombPlacementSound() {
   const sounds = Array.from({ length: 5 }, () => {
-    const sound = createAudio(privateAssetUrl("sfx/put_item.mp3"));
+    const sound = createAudio(gameAssetUrl("sfx/put_item.mp3"));
     sound.preload = "auto";
     sound.volume = 0.7;
     return sound;
@@ -211,7 +211,7 @@ export function createBombPlacementSound() {
 }
 
 export function createFootstepSounds(character = false) {
-  const sound = createAudio(character ? privateAssetUrl("sfx/character-running-on-the-floor.mp3") : privateAssetUrl("sfx/running-on-concrete.mp3"));
+  const sound = createAudio(character ? gameAssetUrl("sfx/character-running-on-the-floor.mp3") : gameAssetUrl("sfx/running-on-concrete.mp3"));
   sound.preload = "auto";
   sound.volume = 0.4;
   sound.loop = true;
@@ -350,7 +350,7 @@ export function createMenuMusic({ home = false, gameOver = false, victory = fals
   window.addEventListener("pointerdown", play);
   window.addEventListener("keydown", play);
   document.addEventListener("visibilitychange", onVisibilityChange);
-  fetch(victory ? privateAssetUrl("sfx/victory-cool-hip-hop-loop.mp3") : gameOver ? privateAssetUrl("sfx/game-music-loop.mp3") : home ? introMusicUrl : privateAssetUrl("sfx/darren_hirst-gamer-music-140-bpm.mp3"), { signal: download.signal })
+  fetch(victory ? gameAssetUrl("sfx/victory-cool-hip-hop-loop.mp3") : gameOver ? gameAssetUrl("sfx/game-music-loop.mp3") : home ? introMusicUrl : gameAssetUrl("sfx/darren_hirst-gamer-music-140-bpm.mp3"), { signal: download.signal })
     .then((response) => {
       if (!response.ok) throw new Error(`Menu music: ${response.status}`);
       return response.arrayBuffer();

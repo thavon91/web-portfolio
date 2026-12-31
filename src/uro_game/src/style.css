@@ -138,7 +138,7 @@ body {
 .play-symbol { width: 0; height: 0; margin-left: 4px; border-top: 12px solid transparent; border-bottom: 12px solid transparent; border-left: 19px solid #fff4df; }
 .sound-button { color: #fff4df; }
 .sound-button svg { width: 27px; height: 27px; }
-#login-sound-button { flex: 0 0 48px; width: 48px; height: 48px; align-self: stretch; }
+#home-sound-button { flex: 0 0 48px; width: 48px; height: 48px; }
 
 #loader {
   position: fixed;
@@ -262,36 +262,11 @@ body {
 .home-bomb-model::before, .home-bomb-model::after { display: none; }
 .home-bomb-model img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 12px #0005); }
 
-.auth-pending #app, .auth-pending #account-controls { visibility: hidden !important; }
-#home-screen:has(#login-form) #home-status { display: none; }
-.home-active #account-controls { visibility: hidden; }
-.auth-leaving > :not(script) { visibility: hidden !important; }
-#auth-screen { box-sizing: border-box; width: min(370px, 100%); margin: 0 auto 20px; color: #f4ead7; font-family: system-ui, sans-serif; }
-#login-form { display: grid; gap: 6px; text-align: left; }
-#login-start-row { display: flex; gap: 10px; align-items: stretch; }
-#login-exit-button { display: grid; place-items: center; flex: 0 0 48px; width: 48px; height: 48px; box-sizing: border-box; border: 3px solid #dd7627; border-radius: 12px; background: #27302a; box-shadow: inset 0 2px #ffffff20, 0 4px #482a1b, 0 8px 14px #0006; color: #fff4df; text-decoration: none; }
-#login-exit-button svg { width: 27px; height: 27px; }
-#login-exit-button:hover { filter: brightness(1.15); }
-#login-exit-button:focus-visible { outline: 2px solid #efaa6b; outline-offset: 3px; }
-#login-start-row #start-game { flex: 1; min-width: 0; }
-#login-start-row #login-sound-button { padding: 0; border: 3px solid #dd7627; border-radius: 12px; background: #27302a; box-shadow: inset 0 2px #ffffff20, 0 4px #482a1b, 0 8px 14px #0006; color: #fff4df; cursor: pointer; }
-#login-start-row #login-sound-button:hover { filter: brightness(1.15); }
-#login-form label { font-size: 12px; color: #e0d8cd; }
-#login-form input { box-sizing: border-box; width: 100%; padding: 9px 11px; border: 1px solid #77775b; border-radius: 8px; background: #121a15; color: #fff5df; font: 14px system-ui, sans-serif; margin-bottom: 5px; }
-#login-form input:focus-visible { outline: 2px solid #dd7627; outline-offset: 2px; }
-#login-form .remember-login { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; cursor: pointer; }
-#login-form .remember-login input { width: 15px; height: 15px; margin: 0; padding: 0; accent-color: #dd7627; }
-#login-form .password-field { position: relative; }
-#login-form .password-field input { padding-right: 44px; }
-#login-form #toggle-password { position: absolute; right: 4px; top: 2px; bottom: 7px; display: grid; place-items: center; width: 36px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #c5b9a9; box-shadow: none; cursor: pointer; }
-#login-form #toggle-password:hover { color: #efaa6b; }
-#login-form #toggle-password:focus-visible { outline: 2px solid #dd7627; }
-#toggle-password .eye-slash { display: none; }
-#toggle-password[aria-pressed="true"] .eye-slash { display: block; }
-#login-form button, #account-controls button { padding: 12px 24px; border: 2px solid #efaa6b; border-radius: 10px; color: #fff4df; background: linear-gradient(#dd7627, #a34a17); font: inherit; font-weight: 700; cursor: pointer; }
-#login-form button:disabled { opacity: .55; cursor: wait; }
-#login-form button { padding: 9px 18px; font-size: 14px; }
-#auth-status { font-size: 12px; line-height: 1.5; color: #c5b9a9; min-height: 18px; margin: 10px 0 0; overflow-wrap: anywhere; }
-#account-controls { position: fixed; top: 12px; right: 136px; z-index: 25000; display: flex; gap: 12px; align-items: center; padding: 6px 10px; border-radius: 12px; background: #19211deb; color: #fff4df; font-size: 13px; }
-#account-controls button { padding: 7px 14px; }
-@media (max-width: 600px) { #account-controls { right: 136px; max-width: calc(100vw - 152px); } }
+#home-start-row { display: flex; width: min(370px, 100%); margin: 20px auto 0; gap: clamp(8px, 2vw, 14px); align-items: center; }
+#home-exit-button { display: grid; place-items: center; flex: 0 0 48px; width: 48px; height: 48px; box-sizing: border-box; border: 3px solid #dd7627; border-radius: 12px; background: #27302a; box-shadow: inset 0 2px #ffffff20, 0 4px #482a1b, 0 8px 14px #0006; color: #fff4df; text-decoration: none; }
+#home-exit-button svg { width: 27px; height: 27px; }
+#home-exit-button:hover { filter: brightness(1.15); }
+#home-exit-button:focus-visible { outline: 2px solid #efaa6b; outline-offset: 3px; }
+#home-start-row #start-game { flex: 1; min-width: 0; padding-inline: 8px; }
+#home-start-row #home-sound-button { padding: 0; border: 3px solid #dd7627; border-radius: 12px; background: #27302a; box-shadow: inset 0 2px #ffffff20, 0 4px #482a1b, 0 8px 14px #0006; color: #fff4df; cursor: pointer; }
+#home-start-row #home-sound-button:hover { filter: brightness(1.15); }

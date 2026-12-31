@@ -1,13 +1,13 @@
-import { privateAssetUrl } from "../../privateAssets.js";
+import { gameAssetUrl } from "../../gameAssets.js";
 import * as THREE from "three";
 import { upgradeFireRange } from "../fires/fire_pickups.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
-const modelUrl = privateAssetUrl("skeleton-bomber-assets/skeletonRig.glb");
-const idleUrl = privateAssetUrl("skeleton-bomber-assets/skeletonStandingIdle.fbx");
-const walkUrl = privateAssetUrl("skeleton-bomber-assets/skeletonSlowRun.fbx");
-const deathUrl = privateAssetUrl("skeleton-bomber-assets/skeletonDeath.fbx");
+const modelUrl = gameAssetUrl("skeleton-bomber-assets/skeletonRig.glb");
+const idleUrl = gameAssetUrl("skeleton-bomber-assets/skeletonStandingIdle.fbx");
+const walkUrl = gameAssetUrl("skeleton-bomber-assets/skeletonSlowRun.fbx");
+const deathUrl = gameAssetUrl("skeleton-bomber-assets/skeletonDeath.fbx");
 
 // Keep GLB materials; animate its existing skeleton with the Mixamo idle.
 export function createBomber({ targetHeight = 0.09, modelSource = modelUrl, idleSource = idleUrl, walkSource = walkUrl, deathSource = deathUrl, name = "SkeletonBomber", onDeath = () => {}, onFall = () => {} } = {}) {
